@@ -16,6 +16,8 @@ The preview targets **ARM64 and x64** on each platform. For Apple Silicon choose
 
 There is no public Homebrew tap, WinGet listing or Debian repository for this preview. Wait for the download and checksum announcement here before installing by package name. Local work and pushes to your existing remotes do not require a DYVHub account. DYVHub registration remains closed.
 
+For the separate DYVHub hosting service, see the [Terms of Service](https://legal.dyvhub.com/terms), [Privacy Policy](https://legal.dyvhub.com/privacy) and [all hosting policies](https://legal.dyvhub.com/).
+
 Already have an authorized preview build? [Install and verify a portable preview or test an installation](distribution/README.md) without connecting to a hosting service.
 
 ## Try a local commit
