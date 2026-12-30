@@ -25,7 +25,7 @@ def check(binary, version=None):
             env["SystemRoot"] = os.environ["SystemRoot"]
 
         def run(*args, cwd=root):
-            return subprocess.check_output([executable, *args], env=env, cwd=cwd, text=True,
+            return subprocess.check_output([executable, *args], env=env, cwd=cwd, text=True, encoding="utf-8",
                                            stdin=subprocess.DEVNULL, timeout=90).strip()
 
         reported = run("--version")
@@ -41,12 +41,20 @@ def check(binary, version=None):
         run("commit", "--staged", "-m", "First commit", cwd=repo)
         run("push", "origin", "main", cwd=repo)
         run("clone", remote, clone)
+        if (clone / "hello.txt").read_bytes() != content:
+            raise RuntimeError("Initial clone content mismatch")
+        content += b"Second revision\n"
+        (repo / "hello.txt").write_bytes(content)
+        run("add", "hello.txt", cwd=repo)
+        run("commit", "--staged", "-m", "Second commit", cwd=repo)
+        run("push", "origin", "main", cwd=repo)
+        run("pull", "origin", "main", cwd=clone)
         for path in (repo, clone):
             run("fsck", cwd=path)
         tip = run("resolve", "HEAD", cwd=repo)
         if not tip or tip != run("resolve", "HEAD", cwd=clone) or (clone / "hello.txt").read_bytes() != content:
             raise RuntimeError("Clone does not match the original commit")
-        return {"version": reported, "local_push": True, "clone": True, "fsck": True}
+        return {"version": reported, "local_push": True, "clone": True, "pull": True, "fsck": True}
 
 
 if __name__ == "__main__":

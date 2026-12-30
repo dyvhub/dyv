@@ -4,15 +4,19 @@ DYV is a command-line tool for working with Git repositories. Developers and cod
 
 **Preview status** — Public downloads are pending. This repository contains documentation, offline verification tools and the [issue tracker](https://github.com/dyvhub/dyv/issues). It does not contain the CLI source. Official downloads and checksums will appear in [Releases](https://github.com/dyvhub/dyv/releases).
 
-## Installation
+## Installing DYV 0.6.0
 
 | Platform | Planned distribution | Current availability |
 | --- | --- | --- |
 | macOS | Homebrew and portable archive | Private testing |
 | Linux | Debian package and portable archive | Private testing |
-| Windows | WinGet and portable ZIP | Pending Windows testing |
+| Windows | WinGet and portable ZIP | Private testing |
 
-Already have a preview build? [Verify the archive or test an installation](distribution/README.md) without connecting to a hosting service.
+The preview targets **ARM64 and x64** on each platform. For Apple Silicon choose macOS ARM64. For Windows on Arm choose Windows ARM64. Debian packages use the names `arm64` and `amd64` (x64).
+
+There is no public Homebrew tap, WinGet listing or Debian repository for this preview. Wait for the download and checksum announcement here before installing by package name. Local work and pushes to your existing remotes do not require a DYVHub account. DYVHub registration remains closed.
+
+Already have an authorized preview build? [Install and verify a portable preview or test an installation](distribution/README.md) without connecting to a hosting service.
 
 ## Try a local commit
 
